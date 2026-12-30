@@ -1,0 +1,12 @@
+{
+  "name": "MMM-NotionGroceries",
+  "version": "1.0.0",
+  "description": "A grocery list fetcher for Notion",
+  "main": "MMM-NotionGroceries.js",
+  "dependencies": {
+    "@notionhq/client": "^2.2.15"
+  },
+  "author": "Maryushi3",
+  "license": "MIT"
+}
+
