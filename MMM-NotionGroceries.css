@@ -26,6 +26,11 @@
   padding: 1px 0;
 }
 
+.notion-empty {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
 /* Dimmed strike-through for checked items */
 .notion-section li del {
   color: #666;

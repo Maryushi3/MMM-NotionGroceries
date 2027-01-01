@@ -2,12 +2,13 @@ Module.register("MMM-NotionGroceries", {
   defaults: {
     updateInterval: 600000,
     showChecked: false, // true also shows ticked to-dos, struck through
+    emptyText: "", // shown when nothing is left on the page, a list of texts takes turns every hour
   },
 
   getStyles: function() { return ["MMM-NotionGroceries.css"]; },
 
   start: function() {
-    this.notionData = {};
+    this.notionData = null; // null until the first answer, so that loading does not look like an empty list
     this.sendSocketNotification("FETCH_NOTION_DATA", this.config);
     setInterval(() => {
       this.sendSocketNotification("FETCH_NOTION_DATA", this.config);
@@ -18,7 +19,18 @@ Module.register("MMM-NotionGroceries", {
     const wrapper = document.createElement("div");
     wrapper.className = "notion-container";
 
-    for (const [category, items] of Object.entries(this.notionData)) {
+    if (!this.notionData) return wrapper;
+
+    const categories = Object.entries(this.notionData);
+    const emptyTexts = [this.config.emptyText].flat().filter(Boolean);
+    if (!categories.length && emptyTexts.length) {
+      const empty = document.createElement("div");
+      empty.className = "notion-empty small dimmed";
+      empty.textContent = emptyTexts[Math.floor(Date.now() / 3600000) % emptyTexts.length];
+      wrapper.appendChild(empty);
+    }
+
+    for (const [category, items] of categories) {
       const section = document.createElement("div");
       section.className = "notion-section";
 

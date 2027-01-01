@@ -34,5 +34,6 @@ Use the module several times to show several pages.
 | `token` | none | Used instead of `NOTION_TOKEN`. MagicMirror sends `config.js` to every browser that may open the mirror, so the environment variable is safer. |
 | `updateInterval` | `600000` | Milliseconds between updates. |
 | `showChecked` | `false` | `true` also shows ticked to-dos, struck through. |
+| `emptyText` | `""` | Shown when the page has nothing (left) to do. Give a list of texts and they take turns every hour. |
 
 Only the first 100 blocks of the page are read.
